@@ -1,0 +1,8 @@
+{
+  "native_comparisons": 32,
+  "rates": [
+    44100,
+    48000
+  ],
+  "max_error_db": 3.057685528062848e-05
+}

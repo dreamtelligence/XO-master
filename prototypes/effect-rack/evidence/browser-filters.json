@@ -1,0 +1,23 @@
+{
+  "log": {
+    "display": "4000 Hz",
+    "position": 0.78
+  },
+  "liveHighpass": {
+    "effect": "HighpassFilter",
+    "bypass": false,
+    "cutoff_frequency_hz": 80
+  },
+  "liveLowpass": {
+    "effect": "LowpassFilter",
+    "bypass": false,
+    "cutoff_frequency_hz": 2000
+  },
+  "compressorControls": 4,
+  "outputGain": {
+    "effect": "Gain",
+    "bypass": false,
+    "gain_db": -3
+  },
+  "errors": []
+}

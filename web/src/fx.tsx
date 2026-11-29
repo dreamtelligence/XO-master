@@ -13,6 +13,10 @@ export function FxScope({ running, read, large = false }: { running: boolean; re
     const element = canvas.current!
     const ctx = element.getContext('2d')
     if (!ctx) return
+    const palette = getComputedStyle(element)
+    const dry = palette.getPropertyValue('--signal-dry').trim()
+    const wet = palette.getPropertyValue('--signal-wet').trim()
+    const muted = palette.getPropertyValue('--muted').trim()
     let frame = 0
     function draw() {
       const width = element.clientWidth, height = element.clientHeight, ratio = Math.min(devicePixelRatio, 2)
@@ -24,8 +28,8 @@ export function FxScope({ running, read, large = false }: { running: boolean; re
       const bottom = height - 18, left = 9, right = Math.max(left, width - 13)
       view.font = '9px ui-monospace, monospace'
       view.textAlign = 'center'
-      view.strokeStyle = '#685c763d'
-      view.fillStyle = '#bdb0d0'
+      view.strokeStyle = '#80808045'
+      view.fillStyle = muted
       const hz = large ? [50, 100, 250, 1000, 4000, 10000] : [100, 1000, 10000]
       for (const frequency of hz) {
         const x = left + Math.log(frequency / 35) / Math.log(18000 / 35) * (right - left)
@@ -41,7 +45,7 @@ export function FxScope({ running, read, large = false }: { running: boolean; re
             const y = bottom - (bottom - 8) * value
             if (i === 0) view.moveTo(x, y); else view.lineTo(x, y)
           })
-          view.strokeStyle = side ? '#f3a8d3' : '#bba4f1'
+          view.strokeStyle = side ? wet : dry
           view.lineWidth = side ? 2 : 1.5
           view.stroke()
         })

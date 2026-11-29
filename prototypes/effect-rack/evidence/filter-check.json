@@ -1,0 +1,20 @@
+{
+  "LowpassFilter_attenuation_db": -20.05538277025011,
+  "HighpassFilter_attenuation_db": -14.444005534213533,
+  "gain_db": -6.000000713642365,
+  "eq_boost_db": 6.000003118464731,
+  "compressor_ratio_of_rms": 0.3935240776098825,
+  "limiter_peak": 0.8872883319854736,
+  "presets_validated": 8,
+  "studio_effect_ids": [
+    "HighpassFilter",
+    "LowpassFilter",
+    "PeakFilter",
+    "Compressor",
+    "ChowTape",
+    "ChowMatrix",
+    "DragonflyPlate",
+    "Gain",
+    "Limiter"
+  ]
+}

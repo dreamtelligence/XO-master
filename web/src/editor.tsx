@@ -58,7 +58,8 @@ export function Wave({ asset, length, position, offset = 0, region, beats, beats
     canvas.current.width = width * density
     canvas.current.height = height * density
     view.scale(density, density)
-    view.fillStyle = '#171722'
+    const palette = getComputedStyle(canvas.current)
+    view.fillStyle = palette.getPropertyValue('--screen').trim()
     view.fillRect(0, 0, width, height)
     const w = size / length * width
     const start = offset / length * width
@@ -66,13 +67,14 @@ export function Wave({ asset, length, position, offset = 0, region, beats, beats
     const hasSelection = region && (region.start > 0 || region.end < samples)
     const from = region ? start + region.start / rate / length * width : 0
     const to = region ? start + region.end / rate / length * width : 0
-    const color = getComputedStyle(canvas.current).getPropertyValue('--clip').trim()
-    view.fillStyle = '#252539'
+    const color = palette.getPropertyValue('--clip').trim()
+    const accent = palette.getPropertyValue('--accent').trim()
+    view.fillStyle = palette.getPropertyValue('--surface').trim()
     view.fillRect(start, 0, w, height)
     view.fillStyle = `${color}35`
     view.fillRect(start, 0, w, 3)
     if (hasSelection) {
-      view.fillStyle = '#503749'
+      view.fillStyle = palette.getPropertyValue('--selected').trim()
       view.fillRect(from, 0, to - from, height)
     }
     view.fillStyle = '#ffffff18'
@@ -82,22 +84,22 @@ export function Wave({ asset, length, position, offset = 0, region, beats, beats
       const bar = index % beatsPerBar === 0
       if (!bar && beatPixels < 5) continue
       if (bar && index > 0 && beatPixels * beatsPerBar < 2.5) continue
-      view.fillStyle = bar ? '#d5c4fb35' : '#d5c4fb17'
+      view.fillStyle = bar ? '#e8e6e235' : '#e8e6e217'
       view.fillRect(beat / length * width, 0, 1, height)
     }
     const peaks = asset.meta.peaks ?? []
     for (let x = Math.max(0, Math.ceil(start)); x < Math.min(width, start + w); x += 2) {
       const peak = peaks[Math.floor((x - start) / w * peaks.length)] || 0.015
       const magnitude = Math.max(1, (middle - 7) * Math.sqrt(peak))
-      view.fillStyle = hasSelection && x >= from && x <= to ? '#f4b494' : color
+      view.fillStyle = hasSelection && x >= from && x <= to ? accent : color
       view.fillRect(x, middle - magnitude, 1.35, 2 * magnitude)
     }
     if (hasSelection) {
-      view.fillStyle = '#efa785bf'
+      view.fillStyle = accent
       view.fillRect(Math.max(0, from), 0, 1, height)
       view.fillRect(Math.min(width - 1, to), 0, 1, height)
     }
-    view.fillStyle = '#eda9d6'
+    view.fillStyle = palette.getPropertyValue('--signal-dry').trim()
     for (const marker of markers) {
       view.fillRect(start + marker.start / rate / length * width, 3, 2, height - 6)
       view.fillRect(start + marker.end / rate / length * width, 3, 1, height - 6)

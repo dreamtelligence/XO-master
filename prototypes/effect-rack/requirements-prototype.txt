@@ -1,0 +1,3 @@
+# The existing studio Python environment supplies numpy, soundfile and pedalboard.
+# Install this extra package into .runtime; do not change the studio environment.
+websockets==15.0.1

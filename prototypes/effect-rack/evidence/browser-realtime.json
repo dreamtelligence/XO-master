@@ -1,0 +1,24 @@
+{
+  "running": {
+    "wallSeconds": 2.21,
+    "audioSeconds": 2.2058956916099772,
+    "blocks": 47,
+    "bufferMs": 106,
+    "nodes": 3
+  },
+  "liveUpdate": {
+    "slider": "0",
+    "differences": [
+      0.020615279167800742,
+      0.010347034377103869,
+      0.00516083137753313
+    ]
+  },
+  "side": "dry",
+  "stopped": {
+    "closed": true,
+    "nodes": 0,
+    "clock": "00:00.0"
+  },
+  "errors": []
+}

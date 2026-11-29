@@ -1,0 +1,34 @@
+{
+  "xyDrag": {
+    "effect": "PeakFilter",
+    "bypass": false,
+    "cutoff_frequency_hz": 2500,
+    "gain_db": 6,
+    "q": 1.2
+  },
+  "qDrag": {
+    "effect": "PeakFilter",
+    "bypass": false,
+    "cutoff_frequency_hz": 2500,
+    "gain_db": 6,
+    "q": 2.4
+  },
+  "highpassDrag": {
+    "effect": "HighpassFilter",
+    "bypass": false,
+    "cutoff_frequency_hz": 200
+  },
+  "keyboard": {
+    "effect": "PeakFilter",
+    "bypass": false,
+    "cutoff_frequency_hz": 2500,
+    "gain_db": 6.5,
+    "q": 2.4
+  },
+  "bypass": true,
+  "transport": {
+    "position": 1.0431179138321995,
+    "bufferMs": 118,
+    "errors": []
+  }
+}
